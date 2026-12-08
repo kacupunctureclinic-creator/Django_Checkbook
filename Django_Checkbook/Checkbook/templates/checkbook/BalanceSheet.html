@@ -1,0 +1,36 @@
+{% extends 'checkbook/checkbook_base.html' %}
+{% block title %}Balance Sheet{% endblock %}
+{% block content %}
+    <div id="all-transactions-form">
+        <form>
+            <br>
+            <label>Account Holder:</label>
+            <input id="accountholder" type="text" name="accountHolder" value="{{ account }}" readonly><br><br>
+            <label>Current Balance:</label>
+            <input id="balance" type="text" name="currentBalance" value="${{ balance }}" readonly>
+            <button type="button"><a href="{% url 'transaction' %}">Add Transaction+</a></button>
+        </form>
+        <br><br>
+    </div>
+    <h2>RECENT TRANSACTIONS</h2>
+
+    <table class="table table-responsive" id="transactions-table">
+        <tr id="headerRow">
+            <th>Date</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Balance</th>
+        </tr>
+        {% for t, b in table_contents.items %}
+        <tr>
+            <td class="center">{{ t.date }}</td>
+            <td class="center">{{ t.type }}</td>
+            <td class="left">{{ t.description }}</td>
+            <td class="right">${{ t.amount }}</td>
+            <td class="right">${{ b }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br><br>
+{% endblock %}
